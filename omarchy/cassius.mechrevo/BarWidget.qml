@@ -25,7 +25,6 @@ BarWidget {
   property string errorCode: ""
   property string pendingAction: ""
   property string actionError: ""
-  property string actionNotice: ""
   property string pendingProfileTarget: ""
   property string profileFailure: ""
   property bool _verifyProfile: false
@@ -83,7 +82,6 @@ BarWidget {
       pendingAction = ""
       if (target !== "" && (snapshot.profile === target
           || (target === "performance" && snapshot.profile === "balanced-performance"))) {
-        actionNotice = profileFailure !== "" ? strings.t("warning.profile") : ""
         actionError = ""
       } else {
         actionError = profileFailure !== "" ? profileFailure : strings.t("error.profile")
@@ -118,7 +116,6 @@ BarWidget {
     var ppd = Model.ppdProfile(key)
     if (ppd === "") return
     actionError = ""
-    actionNotice = ""
     pendingAction = "profile"
     pendingProfileTarget = Model.sysfsProfile(key)
     profileFailure = ""
@@ -134,7 +131,6 @@ BarWidget {
     var target = Math.max(0, Math.min(snapshot.maxBrightness, snapshot.brightness + delta))
     if (target === snapshot.brightness) return
     actionError = ""
-    actionNotice = ""
     pendingAction = "brightness"
     writeProcess.command = ["pkexec", helperPath, "brightness", String(target)]
     writeProcess.running = true
@@ -144,7 +140,6 @@ BarWidget {
     if (pendingAction !== "") return
     if (snapshot.keyboardMode === mode) return
     actionError = ""
-    actionNotice = ""
     pendingAction = "keyboard_mode"
     writeProcess.command = ["pkexec", helperPath, "keyboard-mode", mode]
     writeProcess.running = true
@@ -224,8 +219,6 @@ BarWidget {
         root.actionError = !result.ok
           ? root.helperErrorText(result.code)
           : (detail !== "" ? detail.slice(0, 160) : strings.t("error.write"))
-      } else if (result.warning !== "") {
-        root.actionNotice = strings.t("warning.applied")
       }
       root.refresh()
     }
@@ -407,9 +400,9 @@ BarWidget {
       }
 
       Text {
-        visible: root.actionError !== "" || root.actionNotice !== ""
+        visible: root.actionError !== ""
         textFormat: Text.PlainText
-        text: root.actionError !== "" ? root.actionError : root.actionNotice
+        text: root.actionError
         color: Commons.Color.popups.text
         opacity: 0.8
         font.family: Style.font.family

@@ -19,8 +19,6 @@
   "value.loading": "Reading…",
   "value.unknown": "Unknown",
   "state.applying": "Applying…",
-  "warning.applied": "Applied; the WMI driver returned an error after the write, but read-back confirmed the value.",
-  "warning.profile": "Applied; the power profile write returned an error, but read-back confirmed the target profile.",
   "error.helper": "Helper unavailable. Install mechrevo-panel-helper first.",
   "error.invalid_json": "Unexpected helper response.",
   "error.invalid_response": "Unexpected helper response.",

@@ -19,8 +19,6 @@
   "value.loading": "读取中…",
   "value.unknown": "未知",
   "state.applying": "正在应用…",
-  "warning.applied": "已生效；WMI 驱动写入后返回错误，但读回已确认目标值。",
-  "warning.profile": "已生效；性能模式写入返回错误，但读回已确认目标档位。",
   "error.helper": "找不到 helper，请先安装 mechrevo-panel-helper。",
   "error.invalid_json": "helper 返回了无法解析的数据。",
   "error.invalid_response": "helper 返回了无法解析的数据。",

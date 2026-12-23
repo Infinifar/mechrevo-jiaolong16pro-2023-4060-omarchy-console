@@ -18,6 +18,11 @@ The V33 firmware writes `off`/`custom` but reads back `fixed`; the helper
 rejects those modes instead of leaving a mismatched state. The status JSON
 advertises `keyboard_modes`, and the popup is built from it.
 
+A write can be applied and still return EIO/ENOMSG from the WMI driver. The
+helper keeps that as a diagnostic `warning` in its JSON after read-back
+confirms the value; the popup suppresses the benign warning and only shows
+real failures.
+
 The helper is invoked through a narrow polkit rule for the fixed helper path;
 the helper itself validates the V33 allowlist and read-back.
 
