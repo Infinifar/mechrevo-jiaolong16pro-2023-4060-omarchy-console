@@ -1,0 +1,10 @@
+// Allow active local users in wheel to run the fixed helper through pkexec
+// without a per-click password prompt. The helper validates its own arguments,
+// DMI allowlist and read-back; this rule only narrows who may execute it.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec" &&
+        action.lookup("program") == "/usr/libexec/mechrevo-panel-helper" &&
+        subject.local && subject.active && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

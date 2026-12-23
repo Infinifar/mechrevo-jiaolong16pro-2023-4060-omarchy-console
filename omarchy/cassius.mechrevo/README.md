@@ -3,9 +3,18 @@
 Bar widget and popup card for the MECHREVO Jiaolong 16 Pro 2023 (`MRID6-23`,
 BIOS `MRID6_23_V33`).
 
-Stage 2 is the read-only UI. It runs `/usr/libexec/mechrevo-panel-helper status`
-when the plugin loads and when the popup opens; it does not start timers or
-background processes.
+Stage 3. The plugin runs `/usr/libexec/mechrevo-panel-helper status` when it
+loads and when the popup opens; it does not start timers or background
+processes. The popup contains:
+
+- profile buttons: `omarchy-powerprofiles-set autodetect <profile>`, followed
+  by a helper read-back verification (the current kernel can apply a profile
+  and return ENOMSG from the underlying write);
+- brightness `-`/`+`: `pkexec .../mechrevo-panel-helper brightness <n>`;
+- keyboard mode buttons: `pkexec .../mechrevo-panel-helper keyboard-mode <m>`.
+
+The helper is invoked through a narrow polkit rule for the fixed helper path;
+the helper itself validates the V33 allowlist and read-back.
 
 ## Install (development)
 

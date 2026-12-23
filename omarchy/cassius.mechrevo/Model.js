@@ -21,16 +21,37 @@ function parseStatus(raw) {
 }
 
 function profileIcon(profile) {
-  if (profile === "low-power") return "󰌪"
+  if (profile === "low-power" || profile === "power-saver") return "󰌪"
   if (profile === "balanced") return "󰊚"
   if (profile === "balanced-performance" || profile === "performance") return "󰓅"
   return "󰂄"
 }
 
 function profileKey(profile) {
-  if (profile === "low-power") return "quiet"
+  if (profile === "low-power" || profile === "power-saver") return "quiet"
   if (profile === "balanced") return "balanced"
   if (profile === "balanced-performance" || profile === "performance") return "performance"
+  return ""
+}
+
+function profileIconKey(key) {
+  if (key === "quiet") return "󰌪"
+  if (key === "balanced") return "󰊚"
+  if (key === "performance") return "󰓅"
+  return "󰂄"
+}
+
+function ppdProfile(key) {
+  if (key === "quiet") return "power-saver"
+  if (key === "balanced") return "balanced"
+  if (key === "performance") return "performance"
+  return ""
+}
+
+function sysfsProfile(key) {
+  if (key === "quiet") return "low-power"
+  if (key === "balanced") return "balanced"
+  if (key === "performance") return "performance"
   return ""
 }
 
@@ -55,8 +76,28 @@ function brightnessLabel(brightness, maxBrightness, strings) {
   return strings.t("brightness.value").arg(brightness).arg(maxBrightness)
 }
 
-function statusText(status) {
-  if (status === true) return "ok"
-  if (status === false) return "blocked"
-  return "unknown"
+function parseHelperResult(raw) {
+  try {
+    var parsed = JSON.parse(String(raw || ""))
+    if (!parsed || typeof parsed !== "object") return { ok: false, code: "invalid_response" }
+    if (parsed.ok === true) {
+      return {
+        ok: true,
+        warning: parsed.data && parsed.data.warning ? String(parsed.data.warning) : ""
+      }
+    }
+    var error = parsed.error || {}
+    return {
+      ok: false,
+      code: String(error.code || "invalid_response"),
+      message: String(error.message || "")
+    }
+  } catch (error) {
+    return { ok: false, code: "invalid_json" }
+  }
+}
+
+function lastLine(text) {
+  var lines = String(text || "").trim().split("\n")
+  return lines.length > 0 ? lines[lines.length - 1].trim() : ""
 }

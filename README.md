@@ -15,9 +15,10 @@ GPU/MUX switching, fan control, or bypass operation.
 
 ## Status
 
-Stage 2 — the read-only Omarchy bar widget/popup is in place and validated with
-`omarchy plugin validate` and `omarchy agent look plugin`. Write controls,
-packaging and final integration are tracked in [docs/plan.md](docs/plan.md).
+Stage 3 — the Omarchy bar widget/popup is wired to performance profiles and the
+privileged helper, with a restricted polkit rule. See
+[docs/verification.md](docs/verification.md) for the live test log; polish is
+tracked in [docs/plan.md](docs/plan.md).
 
 ## Safety
 
@@ -35,6 +36,14 @@ omarchy/cassius.mechrevo/   Omarchy Shell plugin (QML)
 helper/                     Rust helper crate
 packaging/                  restricted install helper / polkit rule
 docs/                       design and verification notes
+```
+
+Install:
+
+```bash
+cargo build --release --manifest-path helper/Cargo.toml
+sudo ./packaging/install-root.sh
+./packaging/install-user.sh
 ```
 
 The helper builds with the system Rust toolchain:
