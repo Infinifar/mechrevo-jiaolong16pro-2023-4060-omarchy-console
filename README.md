@@ -15,10 +15,9 @@ GPU/MUX switching, fan control, or bypass operation.
 
 ## Status
 
-Stage 3 — the Omarchy bar widget/popup is wired to performance profiles and the
-privileged helper, with a restricted polkit rule. See
-[docs/verification.md](docs/verification.md) for the live test log; polish is
-tracked in [docs/plan.md](docs/plan.md).
+Stage 4 — complete. The Omarchy bar widget/popup is installed on the right side
+of the bar, with a restricted polkit helper and model tests. See
+[docs/verification.md](docs/verification.md) for the live test log.
 
 ## Safety
 
@@ -38,13 +37,34 @@ packaging/                  restricted install helper / polkit rule
 docs/                       design and verification notes
 ```
 
-Install:
+Install (already done on this machine):
 
 ```bash
 cargo build --release --manifest-path helper/Cargo.toml
 sudo ./packaging/install-root.sh
 ./packaging/install-user.sh
+omarchy bar put cassius.mechrevo --section right
 ```
+
+## Usage
+
+Click the Mechrevo icon in the bar (leaf = quiet, balance = balanced, speed =
+performance). The popup offers:
+
+- performance profile buttons (Quiet / Balanced / Performance);
+- keyboard brightness `-` / `+`;
+- keyboard mode Off / Cyclic / Fixed / Custom.
+
+Keyboard operations run the fixed helper through a narrow polkit rule for the
+active `wheel` user. Profile operations call
+`omarchy-powerprofiles-set autodetect <profile>` and verify the actual sysfs
+value by read-back. On the current 7.3 kernel, `platform_profile` can apply a
+value and still return ENOMSG; the panel reports success only when the
+read-back matches, otherwise it shows the error. `performance` remains gated
+on kernel 7.5 / MRID6 quirks and is verified the same way.
+
+The panel does not use EC access, battery thresholds, GPU/MUX, fans or bypass,
+and does not depend on the `redmi-wmi` event-driver conflict being resolved.
 
 The helper builds with the system Rust toolchain:
 

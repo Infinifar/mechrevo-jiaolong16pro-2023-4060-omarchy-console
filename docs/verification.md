@@ -52,3 +52,18 @@ not assumed to work on this kernel and is verified the same way.
 `profile=low-power`, `brightness=3`, `keyboard_mode=fixed`, PPD
 `power-saver`. The kernel still has `event_driver_conflict=true`
 (`redmi-wmi` binds the event GUID); the panel does not depend on that binding.
+
+## Stage 4 — tests, CI and installation
+
+- `./tests/run.sh`: Rust 7 integration tests pass; `tests/model.test.mjs`
+  passes the JS mapping/parser assertions.
+- `omarchy plugin validate` passes on the installed copy.
+- `omarchy agent look plugin` renders the bar widget without QML errors.
+- `omarchy bar put cassius.mechrevo --section right` placed the widget in
+  `bar.layout.right` and the plugin is listed as enabled.
+- No plugin QML errors appeared in the user journal during load; the only
+  nearby warnings were an unrelated built-in audio panel binding loop and a
+  qmlscanner path note from the offscreen `look` command.
+- The popup itself was validated by QML load; an automated pointer click is not
+  available in this environment, so the interactive click-through remains for
+  the user to try once.
