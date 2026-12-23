@@ -15,8 +15,9 @@ GPU/MUX switching, fan control, or bypass operation.
 
 ## Status
 
-Stage 0 — repository scaffold and design plan. The Rust helper, Omarchy plugin,
-packaging and live validation are tracked in [docs/plan.md](docs/plan.md).
+Stage 1 — the Rust helper is implemented and live-verified on V33. The Omarchy
+plugin, packaging and final integration are tracked in
+[docs/plan.md](docs/plan.md).
 
 ## Safety
 
@@ -34,6 +35,15 @@ omarchy/cassius.mechrevo/   Omarchy Shell plugin (QML)
 helper/                     Rust helper crate
 packaging/                  restricted install helper / polkit rule
 docs/                       design and verification notes
+```
+
+The helper builds with the system Rust toolchain:
+
+```bash
+cd helper
+cargo test
+cargo build --release
+./target/release/mechrevo-panel-helper status
 ```
 
 ## License
