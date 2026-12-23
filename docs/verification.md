@@ -83,8 +83,8 @@ showed that only two survive write + read-back:
 The V33 firmware therefore exposes only `cyclic` and `fixed`. The helper now
 advertises `keyboard_modes: ["cyclic", "fixed"]` in `status`, rejects
 `off`/`custom` with `invalid_value`, and the popup renders only the advertised
-modes (plus a short note). Rust tests are now 8; the JS model test also covers
-`keyboard_modes`.
+modes (plus a short note). Rust integration tests are now 8 (plus 4 unit
+tests); the JS model test also covers `keyboard_modes`.
 
 The helper keeps the driver's EIO/ENOMSG return as a diagnostic `warning` in
 its JSON when the read-back matches. The popup no longer displays that

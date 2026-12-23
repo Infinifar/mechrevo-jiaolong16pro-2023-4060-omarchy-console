@@ -1,5 +1,7 @@
 # 蛟龙 16 Pro 2023 · Omarchy 控制台
 
+[English](README_EN.md) | 简体中文
+
 为 **MECHREVO 蛟龙 16 Pro 2023**（`MRID6-23`、R9 7945HX、RTX 4060、BIOS V33）
 提供 Omarchy bar 插件和 Rust helper：切换性能模式、键盘亮度、键盘灯效模式。
 
@@ -65,7 +67,7 @@ cd mechrevo-jiaolong16pro-2023-4060-omarchy-console
 ## 开发与测试
 
 ```bash
-./tests/run.sh                      # Rust 8 项 + Model.js 逻辑测试
+./tests/run.sh                      # Rust 12 项 + Model.js 逻辑测试
 omarchy plugin validate ~/.config/omarchy/plugins/cassius.mechrevo
 omarchy agent look plugin ~/.config/omarchy/plugins/cassius.mechrevo
 ```
