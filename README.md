@@ -15,9 +15,9 @@ GPU/MUX switching, fan control, or bypass operation.
 
 ## Status
 
-Stage 1 — the Rust helper is implemented and live-verified on V33. The Omarchy
-plugin, packaging and final integration are tracked in
-[docs/plan.md](docs/plan.md).
+Stage 2 — the read-only Omarchy bar widget/popup is in place and validated with
+`omarchy plugin validate` and `omarchy agent look plugin`. Write controls,
+packaging and final integration are tracked in [docs/plan.md](docs/plan.md).
 
 ## Safety
 
