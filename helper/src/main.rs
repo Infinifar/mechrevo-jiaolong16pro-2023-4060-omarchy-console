@@ -11,18 +11,21 @@ use mechrevo_panel_helper::model::{
 };
 use mechrevo_panel_helper::sysfs;
 
-const HELP: &str = "\
-mechrevo-panel-helper 0.1.0
+const HELP: &str = concat!(
+"mechrevo-panel-helper ",
+env!("CARGO_PKG_VERSION"),
+"
 
 Usage:
   mechrevo-panel-helper status
   mechrevo-panel-helper brightness <0..max>
-  mechrevo-panel-helper keyboard-mode <off|cyclic|fixed|custom>
+  mechrevo-panel-helper keyboard-mode <cyclic|fixed>
 
 status is read-only and needs no privileges. The write commands require root
 and are intended to run through the restricted polkit rule from packaging/.
 All results are JSON on stdout; errors exit with status 2.
-";
+"
+);
 
 fn is_root() -> bool {
     fs::metadata("/proc/self").map(|meta| meta.uid() == 0).unwrap_or(false)

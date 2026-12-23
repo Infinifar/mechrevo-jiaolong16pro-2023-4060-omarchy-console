@@ -66,6 +66,7 @@ const status = context.parseStatus(JSON.stringify({
     brightness: 2,
     max_brightness: 3,
     keyboard_mode: "fixed",
+    keyboard_modes: ["cyclic", "fixed"],
     issues: []
   }
 }))
@@ -74,6 +75,7 @@ assert.equal(status.profile, "balanced")
 assert.equal(JSON.stringify(status.profileChoices), JSON.stringify(["balanced", "low-power"]))
 assert.equal(status.brightness, 2)
 assert.equal(status.keyboardMode, "fixed")
+assert.equal(JSON.stringify(status.keyboardModes), JSON.stringify(["cyclic", "fixed"]))
 assert.equal(context.parseStatus("not json").ok, false)
 assert.equal(context.parseStatus(JSON.stringify({ ok: false })).code, "invalid_response")
 

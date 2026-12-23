@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use crate::model::{
     Change, HelperError, KeyboardMode, Status, Value, CODE_DMI, CODE_DRIVER, CODE_DEVICE,
-    CODE_INVALID, CODE_READ, CODE_READBACK,
+    CODE_INVALID, CODE_READ, CODE_READBACK, SUPPORTED_KEYBOARD_MODES,
 };
 
 const CONTROL_GUID: &str = "B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B";
@@ -183,6 +183,7 @@ pub fn status(root: &Path) -> Status {
         brightness,
         max_brightness,
         keyboard_mode,
+        keyboard_modes: SUPPORTED_KEYBOARD_MODES.iter().map(|mode| mode.to_string()).collect(),
         issues,
     }
 }
@@ -273,6 +274,16 @@ pub fn set_brightness(root: &Path, level: i64) -> Result<Change, HelperError> {
 
 pub fn set_keyboard_mode(root: &Path, mode: &KeyboardMode) -> Result<Change, HelperError> {
     require_v33(root)?;
+    if !SUPPORTED_KEYBOARD_MODES.contains(&mode.as_str()) {
+        return Err(HelperError::new(
+            CODE_INVALID,
+            format!(
+                "keyboard mode {} is not verified on MRID6-23 / V33; supported: {}",
+                mode.as_str(),
+                SUPPORTED_KEYBOARD_MODES.join(", ")
+            ),
+        ));
+    }
     let control = require_control(root)?;
     let path = format!("{control}/kb_mode");
     let previous = read_text(root, &path)?;

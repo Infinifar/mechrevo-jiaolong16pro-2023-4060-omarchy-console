@@ -18,7 +18,6 @@ BarWidget {
     { key: "balanced" },
     { key: "performance" }
   ]
-  readonly property var modeOptions: ["off", "cyclic", "fixed", "custom"]
 
   property bool popupOpen: false
   property bool loading: false
@@ -38,8 +37,13 @@ BarWidget {
     brightness: null,
     maxBrightness: null,
     keyboardMode: "",
+    keyboardModes: ["cyclic", "fixed"],
     issues: []
   })
+
+  readonly property var modeOptions: root.snapshot.keyboardModes && root.snapshot.keyboardModes.length > 0
+    ? root.snapshot.keyboardModes
+    : ["cyclic", "fixed"]
 
   Translations {
     id: strings
@@ -379,6 +383,17 @@ BarWidget {
             onClicked: root.selectMode(modelData)
           }
         }
+      }
+
+      Text {
+        textFormat: Text.PlainText
+        text: strings.t("mode.note")
+        color: Commons.Color.popups.text
+        opacity: 0.55
+        font.family: Style.font.family
+        font.pixelSize: Style.font.bodySmall
+        wrapMode: Text.Wrap
+        width: parent.width
       }
 
       Text {

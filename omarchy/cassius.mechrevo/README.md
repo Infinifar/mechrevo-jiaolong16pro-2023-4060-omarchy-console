@@ -13,6 +13,11 @@ processes. The popup contains:
 - brightness `-`/`+`: `pkexec .../mechrevo-panel-helper brightness <n>`;
 - keyboard mode buttons: `pkexec .../mechrevo-panel-helper keyboard-mode <m>`.
 
+Only the firmware-verified keyboard modes `cyclic` and `fixed` are exposed.
+The V33 firmware writes `off`/`custom` but reads back `fixed`; the helper
+rejects those modes instead of leaving a mismatched state. The status JSON
+advertises `keyboard_modes`, and the popup is built from it.
+
 The helper is invoked through a narrow polkit rule for the fixed helper path;
 the helper itself validates the V33 allowlist and read-back.
 

@@ -67,3 +67,21 @@ not assumed to work on this kernel and is verified the same way.
 - The popup itself was validated by QML load; an automated pointer click is not
   available in this environment, so the interactive click-through remains for
   the user to try once.
+
+## Keyboard mode finding (v0.1.1)
+
+The popup originally exposed all four driver modes. Testing each mode on V33
+showed that only two survive write + read-back:
+
+| Requested | Read-back | Helper result |
+|---|---|---|
+| `cyclic` | `cyclic` | applied (EIO warning on the write) |
+| `fixed` | `fixed` | applied (EIO warning on the write) |
+| `off` | `fixed` | `readback_mismatch`; previous value restored |
+| `custom` | `fixed` | `readback_mismatch`; previous value restored |
+
+The V33 firmware therefore exposes only `cyclic` and `fixed`. The helper now
+advertises `keyboard_modes: ["cyclic", "fixed"]` in `status`, rejects
+`off`/`custom` with `invalid_value`, and the popup renders only the advertised
+modes (plus a short note). Rust tests are now 8; the JS model test also covers
+`keyboard_modes`.

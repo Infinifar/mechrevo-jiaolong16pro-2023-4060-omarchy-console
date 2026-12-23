@@ -98,6 +98,7 @@ fn status_reads_verified_values() {
     assert_eq!(status.brightness, Some(1));
     assert_eq!(status.max_brightness, Some(3));
     assert_eq!(status.keyboard_mode.as_deref(), Some("fixed"));
+    assert_eq!(status.keyboard_modes, vec!["cyclic", "fixed"]);
     assert!(status.issues.is_empty());
 }
 
@@ -157,6 +158,16 @@ fn missing_or_ambiguous_control_device_is_rejected() {
     fs::remove_file(&driver).unwrap();
     let error = sysfs::set_keyboard_mode(&fixture.root, &KeyboardMode::Cyclic).unwrap_err();
     assert_eq!(error.code, "driver_missing");
+    assert_eq!(fixture.read("sys/bus/wmi/devices/B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B-4/kb_mode"), "fixed");
+}
+
+#[test]
+fn unverified_keyboard_modes_are_rejected_without_writing() {
+    let fixture = Fixture::new();
+    for mode in [KeyboardMode::Off, KeyboardMode::Custom] {
+        let error = sysfs::set_keyboard_mode(&fixture.root, &mode).unwrap_err();
+        assert_eq!(error.code, "invalid_value");
+    }
     assert_eq!(fixture.read("sys/bus/wmi/devices/B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B-4/kb_mode"), "fixed");
 }
 

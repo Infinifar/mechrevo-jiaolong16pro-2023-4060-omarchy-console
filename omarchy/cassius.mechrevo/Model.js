@@ -13,6 +13,9 @@ function parseStatus(raw) {
       brightness: data.brightness === null || data.brightness === undefined ? null : Number(data.brightness),
       maxBrightness: data.max_brightness === null || data.max_brightness === undefined ? null : Number(data.max_brightness),
       keyboardMode: String(data.keyboard_mode || ""),
+      keyboardModes: Array.isArray(data.keyboard_modes) && data.keyboard_modes.length > 0
+        ? data.keyboard_modes.map(String)
+        : ["cyclic", "fixed"],
       issues: Array.isArray(data.issues) ? data.issues.map(String) : []
     }
   } catch (error) {

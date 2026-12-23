@@ -15,6 +15,7 @@
   "mode.fixed": "固定",
   "mode.custom": "自定义",
   "mode.unknown": "未知",
+  "mode.note": "当前 V33 固件只接受“循环”和“固定”两种模式。",
   "value.loading": "读取中…",
   "value.unknown": "未知",
   "state.applying": "正在应用…",

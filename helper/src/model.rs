@@ -11,6 +11,9 @@ pub const CODE_INVALID: &str = "invalid_value";
 pub const CODE_READ: &str = "read_failed";
 pub const CODE_READBACK: &str = "readback_mismatch";
 
+/// Only these modes survive a write/read-back cycle on MRID6-23 / V33.
+pub const SUPPORTED_KEYBOARD_MODES: [&str; 2] = ["cyclic", "fixed"];
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum KeyboardMode {
     Off,
@@ -63,6 +66,7 @@ pub struct Status {
     pub brightness: Option<i64>,
     pub max_brightness: Option<i64>,
     pub keyboard_mode: Option<String>,
+    pub keyboard_modes: Vec<String>,
     pub issues: Vec<String>,
 }
 
@@ -80,14 +84,21 @@ impl Status {
             .map(|issue| json_string(issue))
             .collect::<Vec<_>>()
             .join(",");
+        let modes = self
+            .keyboard_modes
+            .iter()
+            .map(|mode| json_string(mode))
+            .collect::<Vec<_>>()
+            .join(",");
         format!(
-            "{{\"ok\":true,\"data\":{{\"allowed\":{},\"profile\":{},\"profile_choices\":[{}],\"brightness\":{},\"max_brightness\":{},\"keyboard_mode\":{},\"issues\":[{}]}}}}",
+            "{{\"ok\":true,\"data\":{{\"allowed\":{},\"profile\":{},\"profile_choices\":[{}],\"brightness\":{},\"max_brightness\":{},\"keyboard_mode\":{},\"keyboard_modes\":[{}],\"issues\":[{}]}}}}",
             self.allowed,
             option_text(&self.profile),
             choices,
             option_number(self.brightness),
             option_number(self.max_brightness),
             option_text(&self.keyboard_mode),
+            modes,
             issues
         )
     }
@@ -208,11 +219,12 @@ mod tests {
             brightness: Some(2),
             max_brightness: Some(3),
             keyboard_mode: None,
+            keyboard_modes: vec!["cyclic".into(), "fixed".into()],
             issues: Vec::new(),
         };
         assert_eq!(
             status.to_json(),
-            "{\"ok\":true,\"data\":{\"allowed\":true,\"profile\":\"balanced\",\"profile_choices\":[\"balanced\",\"low-power\"],\"brightness\":2,\"max_brightness\":3,\"keyboard_mode\":null,\"issues\":[]}}"
+            "{\"ok\":true,\"data\":{\"allowed\":true,\"profile\":\"balanced\",\"profile_choices\":[\"balanced\",\"low-power\"],\"brightness\":2,\"max_brightness\":3,\"keyboard_mode\":null,\"keyboard_modes\":[\"cyclic\",\"fixed\"],\"issues\":[]}}"
         );
     }
 }

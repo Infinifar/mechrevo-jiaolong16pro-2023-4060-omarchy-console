@@ -15,6 +15,7 @@
   "mode.fixed": "Fixed",
   "mode.custom": "Custom",
   "mode.unknown": "Unknown",
+  "mode.note": "This V33 firmware only accepts Cyclic and Fixed.",
   "value.loading": "Reading…",
   "value.unknown": "Unknown",
   "state.applying": "Applying…",

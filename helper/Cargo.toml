@@ -1,6 +1,6 @@
 [package]
 name = "mechrevo-panel-helper"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "GPL-2.0-or-later"
 description = "Small privileged helper for the MECHREVO Jiaolong 16 Pro 2023 Omarchy panel"
