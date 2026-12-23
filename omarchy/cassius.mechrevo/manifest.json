@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "cassius.mechrevo",
   "name": "Mechrevo Console",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "Infinifar",
   "license": "GPL-2.0-or-later",
   "description": "MECHREVO Jiaolong 16 Pro 2023 performance profile and keyboard controls in the Omarchy bar.",
